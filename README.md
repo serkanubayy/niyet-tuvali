@@ -3,7 +3,7 @@
 Boş bir tuvalle başlayan, ne istediğini yazdıkça sana göre dolan bir web sayfası. YZM301 bonus ödevi, 2. kısım.
 
 - **Canlı:** <https://serkanubayy.github.io/niyet-tuvali/>
-- **Demo videosu (YouTube):** _yüklenince eklenecek_
+- **Demo videosu (YouTube):** https://youtu.be/RqkWIRiL8xA
 
 | Boş tuval | Dolu tuval |
 |---|---|
