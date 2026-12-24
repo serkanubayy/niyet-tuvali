@@ -100,7 +100,7 @@ Son koşu (23 Aralık 2026, Windows 11):
 | Birim testleri | 9 / 9 |
 | Golden set, yerel motor | 10 / 10 (`type` ve parametreler) |
 | Golden set, Gemini | **Çalıştırılmadı**, anahtar yoktu; 10 test atlandı |
-| Playwright uçtan uca | 6 / 6 (biri boş ve dolu tuvalin ekran görüntüsü karşılaştırması) |
+| Playwright uçtan uca | 7 / 7, yerelde ve canlı sitede (biri boş ve dolu tuvalin ekran görüntüsü karşılaştırması) |
 
 Gemini istemcisi sahte yanıtlarla test edildi: geçerli çıktı, bozuk JSON, şema dışı tür, 429, 500, ağ hatası, zaman aşımı. Ekran görüntüsü referansları Windows içindir; başka sistemde `npm run test:e2e -- --update-snapshots` ile yenilenir.
 
