@@ -112,3 +112,10 @@ test('ekran görüntüsü: boş ve dolu tuval', async ({ page }) => {
   await page.mouse.move(5, 795);
   await expect(page).toHaveScreenshot('dolu-tuval.png', { maxDiffPixelRatio: 0.01 });
 });
+
+test('yavaş bağlantıda erken tıklama girişi boşa düşürmez', async ({ page }) => {
+  await page.route('**/js/app.js', async (r) => { await new Promise((ok) => setTimeout(ok, 1200)); await r.continue(); });
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.getByRole('button', { name: 'Tuvali aç' })).toBeDisabled();
+  await login(page);
+});

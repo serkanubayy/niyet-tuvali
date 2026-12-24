@@ -212,5 +212,6 @@ if (Speech) {
   });
 }
 
+$('login-go').disabled = false; // modül yüklenmeden basılırsa tarayıcı formu kendisi gönderirdi
 const session = store.currentUser();
 if (session) open(session); else $('name').focus();
