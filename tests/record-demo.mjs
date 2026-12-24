@@ -1,0 +1,64 @@
+// Demo videosunu kaydeder: docs/demo.webm (gerçek uygulama, gerçek hava verisi, altyazılı).
+import { chromium } from '@playwright/test';
+import { spawn } from 'node:child_process';
+import { mkdir, rm } from 'node:fs/promises';
+
+const PORT = '5181', size = { width: 1280, height: 800 };
+const server = spawn(process.execPath, ['tests/serve.mjs'], { env: { ...process.env, PORT } });
+await new Promise((ok) => server.stdout.once('data', ok));
+await mkdir('docs', { recursive: true });
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: size, locale: 'tr-TR', timezoneId: 'Europe/Istanbul', recordVideo: { dir: 'test-results/video', size } });
+// Playwright imleci çizmediği için videoya bir imleç ve altyazı eklenir.
+await ctx.addInitScript(() => addEventListener('DOMContentLoaded', () => {
+  const c = document.createElement('div'); c.style.cssText = 'position:fixed;z-index:99;width:18px;height:18px;margin:-9px;border-radius:50%;background:#ff7a62;border:2px solid #fff;pointer-events:none;left:640px;top:300px';
+  const t = document.createElement('div'); t.id = 'cap'; t.style.cssText = 'position:fixed;z-index:98;top:10px;left:50%;transform:translateX(-50%);background:#16241f;color:#fff;padding:8px 18px;border-radius:6px;font-size:20px;pointer-events:none';
+  t.textContent = sessionStorage.cap ?? ''; t.hidden = !t.textContent;
+  document.body.append(c, t);
+  addEventListener('pointermove', (e) => { c.style.left = `${e.clientX}px`; c.style.top = `${e.clientY}px`; }, true);
+}));
+const page = await ctx.newPage();
+const wait = (ms) => page.waitForTimeout(ms);
+const cap = async (s) => { await page.evaluate((x) => { sessionStorage.cap = x; const n = document.getElementById('cap'); n.textContent = x; n.hidden = false; }, s); await wait(1600); };
+const go = async (l) => { const b = await l.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 25 }); await wait(250); };
+const click = async (l) => { await go(l); await l.click(); await wait(500); };
+const say = async (s) => { await click(page.getByLabel('İsteğin')); await page.keyboard.type(s, { delay: 45 }); await wait(400); await page.keyboard.press('Enter'); await wait(1400); };
+const yes = () => click(page.getByRole('button', { name: 'Evet' }));
+const drag = async (l, dx, dy) => { await go(l); const b = await l.boundingBox(); await page.mouse.down(); await page.mouse.move(b.x + b.width / 2 + dx, b.y + b.height / 2 + dy, { steps: 40 }); await wait(300); await page.mouse.up(); await wait(900); };
+
+await page.goto(`http://localhost:${PORT}`);
+await cap('Niyet Tuvali: giriş yapıyorum');
+await page.getByLabel('Kullanıcı adı').pressSequentially('serkan', { delay: 70 });
+await page.getByLabel('Parola').pressSequentially('demo-parola', { delay: 40 });
+await click(page.getByRole('button', { name: 'Tuvali aç' }));
+await cap('İlk girişte tuval bomboş');
+await wait(1000);
+await cap('1. kutu: niyetimi yazıyorum');
+await say('Final sınavıma geri sayım koy: 15 Ocak 2027 09:00');
+await cap('Önce önizleme gelir ve sorar: Saklayayım mı?'); await yes();
+await cap('2. kutu: yapılacaklar');
+await say('Yapılacaklar: raporu yaz, testleri çalıştır, videoyu yükle'); await yes();
+await cap('Bu kutuyu istemiyorum: Hayır');
+await say('New York saati'); await click(page.getByRole('button', { name: 'Hayır' })); await wait(800);
+await cap('3. kutu: canlı hava durumu');
+await say('Samsun hava durumu'); await wait(1500); await yes();
+await cap('4. kutu: grafik');
+await say('Çalışma saatleri grafiği: Pzt 3, Sal 5, Çar 2, Per 6'); await yes();
+const cd = page.locator('[data-type=countdown]');
+const col = (await page.locator('#canvas').boundingBox()).width / 12;
+await cap('Kutuyu taşıyorum'); await drag(cd.locator('.grip'), col * 5, 84 * 3);
+await cap('Kutuyu boyutlandırıyorum'); await drag(cd.locator('.resize'), col * 2, 84);
+await cap('Kutuyu yeni bir istekle iyileştiriyorum');
+await click(cd.getByRole('button', { name: /değiştir/ })); await say('geri sayıma ilerleme çubuğu ekle');
+await click(cd.getByRole('button', { name: /değiştir/ })); await say('sarı yap');
+await click(page.getByRole('checkbox', { name: 'raporu yaz' }));
+await cap('Hava kutusunu siliyorum');
+const w = page.locator('[data-type=weather]'); await go(w); await click(w.getByRole('button', { name: /sil/ })); await wait(800);
+await cap('Anlaşılmayan istek tuvali bozmaz'); await say('asdf qwer'); await wait(2200);
+await page.getByLabel('İsteğin').fill('');
+await cap('Sayfayı yeniliyorum'); await page.reload(); await wait(800);
+await cap('Kutular aynı yerde ve aynı boyutta'); await wait(2500);
+const video = page.video();
+await ctx.close(); await video.saveAs('docs/demo.webm');
+await browser.close(); server.kill();
+await rm('test-results/video', { recursive: true, force: true });

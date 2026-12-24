@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niyet Tuvali</title>
+<meta name="description" content="Ne görmek istediğini yaz, kutusu tuvaline gelsin.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.open-meteo.com https://geocoding-api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d5a4c'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23ffc83d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="login">
+  <form id="login-form">
+    <h1>Niyet Tuvali</h1>
+    <p>Boş bir tuvalle başlarsın. Ne istediğini yazdıkça sana göre dolar.</p>
+    <label>Kullanıcı adı <input id="name" autocomplete="username" required maxlength="24"></label>
+    <label>Parola <input id="pass" type="password" autocomplete="current-password" required></label>
+    <p id="login-error" role="alert"></p>
+    <button>Tuvali aç</button>
+    <p class="quiet">Yeni bir ad yazarsan hesabın oluşur. Her şey yalnızca bu tarayıcıda saklanır; başka yerde kullandığın bir parolayı yazma.</p>
+  </form>
+</main>
+<div id="app" hidden>
+  <header id="bar">
+    <strong>Niyet Tuvali</strong>
+    <button id="engine" type="button"></button>
+    <span id="who"></span>
+    <button id="logout" type="button">Çıkış</button>
+  </header>
+  <main>
+    <p id="empty">Tuvalin boş.</p>
+    <section id="canvas" aria-label="Tuval"></section>
+  </main>
+  <div id="dock">
+    <div id="message" role="status" hidden></div>
+    <div id="editing" hidden><span id="editing-name"></span> <button id="cancel-edit" type="button">Vazgeç</button></div>
+    <form id="composer">
+      <input id="intent" aria-label="İsteğin" autocomplete="off" maxlength="500">
+      <button id="mic" type="button" aria-pressed="false" hidden>Konuş</button>
+      <button id="send">Gönder</button>
+    </form>
+  </div>
+</div>
+<dialog id="settings">
+  <form id="settings-form" method="dialog">
+    <h2>Karar motoru</h2>
+    <p>Gemini anahtarı girersen isteklerini Gemini yorumlar. Boş bırakırsan yerel kurallar çalışır.</p>
+    <label>Gemini API anahtarı <input id="key" type="password" autocomplete="off"></label>
+    <label>Model <input id="model" autocomplete="off"></label>
+    <p class="quiet">Anahtar bu tarayıcının deposunda kalır ve yalnızca Google'a gönderilir. Ortak bilgisayarda kullanma.</p>
+    <div class="row"><button>Kaydet</button><button id="close-settings" type="button">Vazgeç</button></div>
+  </form>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

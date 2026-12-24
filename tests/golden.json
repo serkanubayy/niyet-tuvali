@@ -1,0 +1,15 @@
+{
+  "now": "2026-12-23T12:00",
+  "cases": [
+    { "intent": "Final sınavıma geri sayım koy: 15 Ocak 2027 09:00", "expect": { "type": "countdown", "target": "2027-01-15T09:00" } },
+    { "intent": "Final sınavıma geri sayım koy", "expect": { "type": "countdown", "target": "" } },
+    { "intent": "Bugünkü yapılacaklarım: rapor yaz, testleri çalıştır, videoyu yükle", "expect": { "type": "todo", "items": ["rapor yaz", "testleri çalıştır", "videoyu yükle"] } },
+    { "intent": "İstanbul hava durumu", "expect": { "type": "weather", "city": "İstanbul" } },
+    { "intent": "New York saati", "expect": { "type": "clock", "timezone": "America/New_York" } },
+    { "intent": "Çalışma saatleri grafiği: Pzt 3, Sal 5, Çar 2", "expect": { "type": "chart", "points": [{ "label": "Pzt", "value": 3 }, { "label": "Sal", "value": 5 }, { "label": "Çar", "value": 2 }] } },
+    { "intent": "25 dakikalık pomodoro", "expect": { "type": "timer", "minutes": 25 } },
+    { "intent": "Su sayacı hedef 8", "expect": { "type": "counter", "goal": 8 } },
+    { "intent": "https://classroom.google.com bağlantısını ekle", "expect": { "type": "link", "url": "https://classroom.google.com/" } },
+    { "intent": "Not: kütüphane kitabını iade et", "expect": { "type": "note", "text": "kütüphane kitabını iade et" } }
+  ]
+}

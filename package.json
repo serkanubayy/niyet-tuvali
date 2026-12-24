@@ -1,0 +1,13 @@
+{
+  "name": "niyet-tuvali",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tests/serve.mjs",
+    "test": "node --test tests/unit.test.mjs tests/golden.test.mjs",
+    "test:e2e": "playwright test",
+    "demo": "node tests/record-demo.mjs"
+  },
+  "devDependencies": { "@playwright/test": "1.66.1" }
+}
